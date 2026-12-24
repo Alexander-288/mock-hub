@@ -1,0 +1,141 @@
+/* Colours and side nav taken from Fluidity UI (fluidity.css) */
+:root {
+  --fl-page: #ececec;
+  --fl-card: #ffffff;
+  --fl-ink: #1a1a1a;
+  --fl-muted: #6b6b6b;
+  --fl-track: #dcdcd8;
+  --fl-spring: cubic-bezier(0.2, 1.25, 0.4, 1);
+  --fl-font: 500 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gap: 12px;
+  --width: 216px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fl-page: #0e0e0f;
+    --fl-card: #18181a;
+    --fl-ink: #ececef;
+    --fl-muted: #8e8e95;
+    --fl-track: #2c2c30;
+  }
+}
+@property --fade-start { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-end { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  font: var(--fl-font);
+  color: var(--fl-ink);
+  background: var(--fl-page);
+}
+
+/* Side nav */
+.fl-sidenav {
+  position: fixed;
+  inset: var(--gap) auto var(--gap) var(--gap);
+  z-index: 1;
+  width: var(--width);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 60px;
+  background: var(--fl-card);
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px var(--fl-track), 0 6px 24px rgb(0 0 0 / 0.18);
+  --liquid: var(--fl-track);
+  transition: translate 0.45s var(--fl-spring), visibility 0.3s;
+}
+.fl-sidenav-title {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 12px;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border-radius: 14px;
+}
+.fl-sidenav-scroll {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fl-track) transparent;
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  transition: --fade-start 0.2s ease, --fade-end 0.2s ease;
+}
+.fl-sidenav-scroll.is-start { --fade-start: 28px; }
+.fl-sidenav-scroll.is-end { --fade-end: 28px; }
+.fl-sidenav-list { position: relative; isolation: isolate; display: grid; gap: 1px; }
+/* Stops the drop from adding a scrollbar */
+.fl-sidenav-list .liquid { overflow: clip; }
+.fl-sidenav-list a {
+  position: relative;
+  padding: 7px 12px;
+  color: var(--fl-muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-radius: 999px;
+  transition: color 0.2s ease, translate 0.35s var(--fl-spring);
+}
+.fl-sidenav-list a.page { margin-left: 14px; }
+.fl-sidenav-list a:hover { color: var(--fl-ink); translate: 3px 0; }
+.fl-sidenav-list a[aria-current] { color: var(--fl-ink); font-weight: 650; }
+.fl-sidenav-group {
+  margin: 14px 0 4px;
+  padding-left: 12px;
+  font-size: 12px;
+  font-weight: 750;
+  opacity: 0.7;
+}
+.fl-sidenav a:focus-visible { outline: 2px solid var(--fl-ink); outline-offset: -2px; }
+
+/* Same spot whether the sidebar is open or hidden */
+#toggle {
+  position: fixed;
+  left: calc(var(--gap) + 10px);
+  bottom: calc(var(--gap) + 10px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--fl-ink);
+  background: var(--fl-card);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: scale 0.35s var(--fl-spring), background-color 0.15s ease;
+}
+#toggle:hover { background: var(--fl-track); }
+#toggle:active { scale: 1.04 0.94; }
+#toggle:focus-visible { outline: 2px solid var(--fl-ink); outline-offset: 3px; }
+
+/* The sidebar floats over the mock and never resizes it */
+main { height: 100%; }
+iframe { display: block; width: 100%; height: 100%; border: 0; background: Canvas; }
+#empty { max-width: 44ch; margin: 0 auto; padding: 20vh 32px 0; color: var(--fl-muted); font-size: 16px; }
+
+.closed .fl-sidenav { translate: calc(-100% - 2 * var(--gap)) 0; visibility: hidden; }
+.closed #toggle { background: var(--fl-track); box-shadow: 0 2px 12px rgb(0 0 0 / 0.25); }
+.closed #toggle span { display: none; }
+
+@media (max-width: 760px) {
+  .fl-sidenav { width: min(280px, 85vw); }
+  .fl-sidenav-list a { padding-block: 11px; }
+  #toggle { height: 44px; padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

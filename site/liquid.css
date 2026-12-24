@@ -1,0 +1,17 @@
+.liquid {
+  position: absolute;
+  inset: 0;
+  filter: url(#liquid-goo);
+  pointer-events: none;
+}
+
+.liquid-drop,
+.liquid-bridge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--liquid, #fff);
+  border-radius: 999px;
+}
+
+.liquid-bridge { transform-origin: 0 50%; }

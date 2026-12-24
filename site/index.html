@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mock Hub</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="liquid.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="sidebar" class="fl-sidenav" aria-label="Mocks">
+    <a class="fl-sidenav-title" href="#"><img src="logo.svg" alt="" width="24" height="24">Mock Hub</a>
+    <div class="fl-sidenav-scroll">
+      <div id="list" class="fl-sidenav-list"><span class="liquid" aria-hidden="true"></span></div>
+    </div>
+  </nav>
+  <button id="toggle" type="button" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2"/><path d="M6 3v10"/>
+    </svg>
+    <span>Hide sidebar</span>
+  </button>
+  <main>
+    <iframe id="frame" title="Selected mock" hidden></iframe>
+    <p id="empty" hidden></p>
+  </main>
+  <script src="liquid.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

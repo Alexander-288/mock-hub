@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera shutter transition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="0">
+  <canvas id="view" role="img" aria-label="Pear"></canvas>
+
+  <footer class="controls">
+    <p class="name" id="name" aria-live="polite">Pear</p>
+    <button class="shutter" id="shutter" type="button" aria-label="Take the shot"><span></span></button>
+    <label class="slow"><input type="checkbox" id="slow"> Slow motion</label>
+  </footer>
+
+  <script src="lens.js"></script>
+  <script src="shutter.js"></script>
+</body>
+</html>
