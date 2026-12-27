@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip pile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="table"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <ul id="keys" aria-label="Things in the pile"></ul>
+  <header id="caption" aria-live="polite"><h1 spellcheck="false"></h1><p></p></header>
+  <nav id="tools" aria-label="Arrange the pile">
+    <button data-do="pile">Mess it up</button>
+    <button data-do="trip">By trip</button>
+    <button data-do="kind">By kind</button>
+    <button data-do="add">Add photos</button>
+  </nav>
+  <nav id="held-tools" aria-label="The thing in your hand" inert>
+    <button data-do="prev">Previous</button>
+    <button data-do="turn">Turn over</button>
+    <button data-do="back">Put back</button>
+    <button data-do="next">Next</button>
+    <button data-do="remove" hidden>Remove</button>
+  </nav>
+  <button id="sound" data-do="sound" aria-pressed="true">Sound on</button>
+  <input id="files" type="file" accept="image/*" multiple hidden>
+  <script src="items.js"></script>
+  <script src="shape.js"></script>
+  <script src="render.js"></script>
+  <script src="sound.js"></script>
+  <script src="pile.js"></script>
+</body>
+</html>

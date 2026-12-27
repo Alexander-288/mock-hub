@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+  --table: light-dark(#b4c8ca, #16303a);
+  --ink: light-dark(#10292f, #e6f0ee);
+  --button: light-dark(#10292f, #e6f0ee);
+  --button-ink: light-dark(#eef5f4, #10292f);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden; color: var(--ink); background: var(--table);
+  font-family: Bahnschrift, "DIN Alternate", "Avenir Next", system-ui, sans-serif;
+}
+#table { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; opacity: 0; transition: opacity .5s; }
+#table.ready { opacity: 1; }
+#table.over { cursor: grab; }
+#table.dragging { cursor: grabbing; }
+body.drop::after { content: ""; position: fixed; inset: 14px; border: 3px dashed var(--ink); border-radius: 10px; pointer-events: none; }
+
+/* Only for the keyboard and screen readers, the canvas shows the real thing */
+#keys { position: absolute; margin: 0; padding: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); list-style: none; }
+
+#labels { position: fixed; inset: 0; pointer-events: none; transition: opacity .3s; }
+.holding #labels { opacity: 0; }
+#labels span { position: absolute; transform: translateX(-50%); font-size: 20px; white-space: nowrap; animation: show .5s .5s both; }
+@keyframes show { from { opacity: 0; } }
+
+#caption { position: fixed; left: 18px; right: 18px; top: 22px; text-align: center; pointer-events: none; z-index: 2; }
+#caption h1 { display: inline-block; margin: 0; font-size: 30px; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+#caption h1[contenteditable] { pointer-events: auto; cursor: text; border-radius: 4px; outline: none; border-bottom: 2px dashed currentColor; }
+#caption h1[contenteditable]:focus { border-bottom-style: solid; }
+#caption p { margin: 6px 0 0; font-size: 16px; line-height: 1.35; }
+
+nav {
+  position: fixed; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; gap: 8px;
+  z-index: 3; pointer-events: none; transition: opacity .2s .12s, transform .35s .12s cubic-bezier(.2, .9, .3, 1);
+}
+nav[inert] { opacity: 0; transform: translateY(16px); transition: opacity .1s, transform 0s .1s; }
+button { font-family: inherit; }
+nav button {
+  pointer-events: auto; border: 0; border-radius: 6px; padding: 11px 16px; min-height: 44px;
+  font-size: 15px; font-weight: 600; line-height: 1; color: var(--button-ink); background: var(--button); cursor: pointer;
+}
+nav[inert] button { pointer-events: none; }
+nav button:hover { background: #f4bd1d; color: #10292f; }
+nav button:active { transform: translateY(1px); }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#sound {
+  position: fixed; right: 18px; bottom: 22px; z-index: 3; min-height: 44px; padding: 0 8px; border: 0; background: none;
+  color: var(--ink); font-size: 15px; cursor: pointer;
+}
+#sound:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 720px) {
+  #caption { top: 16px; }
+  #caption h1 { font-size: 24px; }
+  #caption p { font-size: 15px; }
+  nav { bottom: 14px; gap: 6px; }
+  nav button { padding: 10px; font-size: 14px; }
+  #labels span { font-size: 17px; }
+  #sound { right: 50%; transform: translateX(50%); bottom: 60px; }
+}
+@media (hover: none) { nav button:hover { background: var(--button); color: var(--button-ink); } }
+@media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; animation: none !important; } }
